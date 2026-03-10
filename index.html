@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Don Tito | 50 Años de Tradición</title>
+    <style>
+        :root {
+            --principal: #A72703;
+            --secundario: #FA812F;
+            --fondo: #F6EFD2;
+            --acento: #FB4141;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo);
+            color: #333;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--principal);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secundario);
+        }
+
+        /* Inicio */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            background: radial-gradient(circle, var(--secundario) 0%, var(--principal) 100%);
+            color: var(--blanco);
+        }
+
+        .pizza-animada {
+            font-size: 120px;
+            animation: flotar 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Productos */
+        .section {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--principal);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .grid-pizzas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: 15px;
+            border-bottom: 5px solid var(--acento);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .btn-pedido {
+            background-color: var(--principal);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Reseñas */
+        .resenas-container {
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Contacto */
+        .contacto-box {
+            background-color: var(--principal);
+            color: var(--blanco);
+            padding: 50px;
+            border-radius: 15px;
+            display: inline-block;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Don Tito</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Elige tu Pizza</a>
+            <a href="#resenas">Reseñas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="pizza-animada">🍕🕶️</div>
+        <h1>Don Tito</h1>
+        <p>50 años de puro sabor y tradición</p>
+    </section>
+
+    <section id="productos" class="section">
+        <h2>Elige tu Pizza</h2>
+        <div class="grid-pizzas">
+            <div class="card">
+                <h3>Clásica de la Casa</h3>
+                <p>La receta original de 1976 con extra queso y salsa artesanal.</p>
+                <button class="btn-pedido">Pedir Ahora</button>
+            </div>
+            <div class="card" style="border-color: var(--secundario);">
+                <h3>Aniversario 50</h3>
+                <p>Especial con pepperoni, pimientos y borde de queso derretido.</p>
+                <button class="btn-pedido">Pedir Ahora</button>
+            </div>
+            <div class="card">
+                <h3>Veggie Planicie</h3>
+                <p>Verduras frescas seleccionadas del mercado local.</p>
+                <button class="btn-pedido">Pedir Ahora</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="resenas" class="section" style="background-color: #eee9d1;">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="resenas-container">
+            <span class="quote">"La mejor pizza de La Planicie. Se nota la experiencia de 50 años en cada bocado."</span>
+            <strong>- Familia Rodríguez</strong>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+            <span class="quote">"El sabor de la salsa es inconfundible. Don Tito es un clásico que nunca falla."</span>
+            <strong>- Juan Pablo S.</strong>
+        </div>
+    </section>
+
+    <section id="contacto" class="section">
+        <div class="contacto-box">
+            <h2>Ubicación y Pedidos</h2>
+            <p>📍 La Planicie - Lima</p>
+            <p>📞 Teléfono: 974687036</p>
+            <p>⏰ 50 años sirviendo con amor.</p>
+            <br>
+            <p><em>Encuéntranos en el corazón de La Planicie.</em></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pizzería Don Tito. Tradición que se siente.</p>
+    </footer>
+
+</body>
+</html>
